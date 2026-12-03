@@ -1,0 +1,123 @@
+# Owner: Member 4 (App, Bot & Integration)
+# CI pipeline — runs on every PR and on push to main.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  # ---------------------------------------------------------------------------
+  # Job 1: pre-commit (includes gitleaks secret scanning, ruff, black, etc.)
+  # ---------------------------------------------------------------------------
+  pre-commit:
+    name: Pre-commit checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # gitleaks needs full history
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache pre-commit environments
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
+
+      - name: Install pre-commit
+        run: pip install pre-commit
+
+      - name: Run pre-commit on all files
+        run: pre-commit run --all-files
+
+  # ---------------------------------------------------------------------------
+  # Job 2: API service tests (port 8000)
+  # ---------------------------------------------------------------------------
+  test-api:
+    name: Test — api service
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/api
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-api-${{ hashFiles('services/api/requirements.txt') }}
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest tests/ -v
+
+  # ---------------------------------------------------------------------------
+  # Job 3: ML service tests (port 8001)
+  # ---------------------------------------------------------------------------
+  test-ml-service:
+    name: Test — ml_service
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/ml_service
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-ml-service-${{ hashFiles('services/ml_service/requirements.txt') }}
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest tests/ -v
+
+  # ---------------------------------------------------------------------------
+  # Job 4: Media service tests (port 8002)
+  # ---------------------------------------------------------------------------
+  test-media-service:
+    name: Test — media_service
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/media_service
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-media-service-${{ hashFiles('services/media_service/requirements.txt') }}
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest tests/ -v

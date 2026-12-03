@@ -1,0 +1,59 @@
+# Text model training configuration
+# Owner: Member 1 (ML Lead – Data & Text Model)
+# Edit values here rather than hard-coding them in train.py.
+
+model:
+  name: google/muril-base-cased
+  max_length: 128
+
+training:
+  learning_rate: 2.0e-5
+  epochs: 4
+  batch_size: 16
+  seed: 42
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  gradient_accumulation_steps: 1
+  fp16: false           # set true if GPU supports it
+  evaluation_strategy: epoch
+  save_strategy: epoch
+  load_best_model_at_end: true
+  metric_for_best_model: eval_f1_binary
+
+heads:
+  binary_head:
+    num_labels: 2
+    label_names: [safe, scam]
+    loss_weight: 1.0
+
+  type_head:
+    num_labels: 9
+    label_names:
+      - kyc_aadhaar
+      - job
+      - investment
+      - digital_arrest
+      - lottery
+      - bill
+      - parcel
+      - other
+      - none
+    loss_weight: 0.5
+
+  tactics_head:
+    num_labels: 7
+    label_names:
+      - urgency
+      - authority
+      - fear
+      - otp_request
+      - payment_request
+      - link_click
+      - secrecy
+    loss_weight: 0.3
+    threshold: 0.5     # sigmoid threshold for multi-label prediction
+
+paths:
+  data_dir: ../../data/processed
+  output_dir: ../../ml/artifacts/text_model
+  log_dir: ../../ml/artifacts/text_model/logs

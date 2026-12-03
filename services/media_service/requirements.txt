@@ -1,0 +1,10 @@
+# services/media_service — Media Processing Service dependencies
+# Heavy OCR/STT libs are intentionally NOT imported at module level in placeholders.
+# Python 3.11
+
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+httpx>=0.27.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+pytest>=8.2.0

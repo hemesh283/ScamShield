@@ -1,0 +1,123 @@
+# ============================================================
+# Scam Shield — .gitignore
+# ============================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+/lib/
+/lib64/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+.ruff_cache/
+pytestdebug.log
+
+# --- Virtual environments ---
+.venv/
+venv/
+ENV/
+env/
+.env_venv/
+.virtualenv/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Secrets & credentials (CRITICAL) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+*_serviceaccount.json
+gcp-*.json
+
+# --- Data (large; use DVC / Drive instead) ---
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# --- CSVs (keep the samples file) ---
+*.csv
+!data/samples/*.csv
+
+# --- Other data formats ---
+*.parquet
+*.jsonl
+*.arrow
+*.feather
+
+# --- Model artifacts (use Hugging Face Hub / Drive) ---
+ml/artifacts/*
+!ml/artifacts/.gitkeep
+*.pt
+*.pth
+*.bin
+*.onnx
+*.safetensors
+*.ckpt
+*.pkl
+
+# --- Flutter build artifacts ---
+apps/mobile/build/
+apps/mobile/.dart_tool/
+apps/mobile/.flutter-plugins
+apps/mobile/.flutter-plugins-dependencies
+apps/mobile/android/.gradle/
+apps/mobile/android/local.properties
+apps/mobile/android/app/google-services.json
+apps/mobile/ios/Pods/
+apps/mobile/ios/Runner.xcworkspace/
+apps/mobile/.packages
+
+# --- Claude Code local settings ---
+.claude/settings.local.json
+
+# --- Docker ---
+.docker/
+
+# --- Misc ---
+*.log
+*.tmp
+*.temp
+node_modules/

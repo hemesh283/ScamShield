@@ -1,0 +1,44 @@
+# CODEOWNERS — Scam Shield
+#
+# Replace <github-username-memberN> with real GitHub usernames.
+# Uncomment each line once usernames are known.
+# GitHub requires CODEOWNERS to live in .github/, docs/, or the repo root.
+#
+# Format: <pattern>  <owner1> [<owner2> ...]
+# Docs: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# --- Member 1: ML Lead – Data & Text Model ---
+# /data/                              @<github-username-member1>
+# /ml/common/                         @<github-username-member1>
+# /ml/text_model/                     @<github-username-member1>
+# /ml/baselines/tfidf_baseline.py     @<github-username-member1>
+# /services/ml_service/app/text_infer.py  @<github-username-member1>
+# /docs/data-labeling-guide.md        @<github-username-member1>
+# /docs/evaluation-plan.md            @<github-username-member1>
+
+# --- Member 2: Link & Risk Engine ---
+# /ml/url_model/                      @<github-username-member2>
+# /ml/fusion/                         @<github-username-member2>
+# /services/ml_service/               @<github-username-member2>
+# /services/api/app/core/extractors.py @<github-username-member2>
+# /services/api/app/core/rules.py     @<github-username-member2>
+# /services/api/app/core/fusion.py    @<github-username-member2>
+# /services/api/app/db/               @<github-username-member2>
+
+# --- Member 3: Media & Explanation ---
+# /services/media_service/            @<github-username-member3>
+# /services/api/app/core/explain.py   @<github-username-member3>
+# /ml/baselines/llm_zero_shot.py      @<github-username-member3>
+
+# --- Member 4: App, Bot & Integration ---
+# /apps/                              @<github-username-member4>
+# /services/api/app/main.py           @<github-username-member4>
+# /services/api/app/config.py         @<github-username-member4>
+# /services/api/app/schemas.py        @<github-username-member4>
+# /services/api/app/routers/          @<github-username-member4>
+# /services/api/app/core/input_router.py @<github-username-member4>
+# /docker-compose.yml                 @<github-username-member4>
+# /.github/                           @<github-username-member4>
+# /scripts/                           @<github-username-member4>
+# /docs/architecture.md               @<github-username-member4>
+# /docs/api-contract.md               @<github-username-member4>

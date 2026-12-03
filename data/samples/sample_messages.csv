@@ -1,0 +1,11 @@
+id,text,language,label,scam_type,tactics,source
+1,"Dear customer your KYC is expiring today. Update immediately or your account will be blocked: http://fake-bank-kyc.example.com/update",English,scam,kyc_aadhaar,"urgency,link_click,fear",synthetic
+2,"Congratulations! You have won Rs 5,00,000 in the BSNL lucky draw. Call 98XXXXXXX1 to claim your prize. Offer valid today only.",English,scam,lottery,"urgency,authority,payment_request",synthetic
+3,"Aapka Aadhaar card suspend hone wala hai. Turant call karein: 98XXXXXXX2. Yeh government notice hai.",Hindi,scam,kyc_aadhaar,"urgency,fear,authority",synthetic
+4,"Work from home and earn Rs 50,000 per month. No experience needed. No investment. WhatsApp now: 98XXXXXXX3",English,scam,job,"urgency,payment_request",synthetic
+5,"Your electricity bill of Rs 3,200 is overdue. Pay now to avoid disconnection tonight: http://fake-discom.example.com/pay",English,scam,bill,"urgency,fear,link_click",synthetic
+6,"Cyber Crime Branch: Digital arrest warrant issued in your name case no. CBI-2024-XXXXX. Call senior officer immediately 98XXXXXXX4 do not inform family.",English,scam,digital_arrest,"authority,fear,urgency,secrecy",synthetic
+7,"Your parcel is on hold at customs. Pay Rs 199 clearance fee to release it: http://fake-courier.example.com/pay. Valid 24 hrs.",English,scam,parcel,"urgency,payment_request,link_click",synthetic
+8,"Invest in our government-approved scheme and get 40% returns in 3 months. Limited slots! Call 98XXXXXXX5. Keep this offer confidential.",English,scam,investment,"urgency,authority,payment_request,secrecy",synthetic
+9,"Hi your OTP is 847263. Do NOT share this with anyone. Valid for 10 minutes. If you did not request this OTP please ignore.",English,safe,none,"",synthetic
+10,"Neeche diye link par click karke apna cashback claim karein: http://fake-upi.example.com/cashback - sirf aaj ke liye! Rs 500 milenge.",Hinglish,scam,other,"urgency,link_click,payment_request",synthetic

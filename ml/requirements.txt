@@ -1,0 +1,22 @@
+# ML module dependencies
+# Install with: pip install -r requirements.txt
+# Python 3.11
+
+torch>=2.3.0
+transformers>=4.41.0
+datasets>=2.19.0
+scikit-learn>=1.5.0
+xgboost>=2.0.3
+lightgbm>=4.3.0
+onnx>=1.16.0
+onnxruntime>=1.18.0
+pandas>=2.2.0
+numpy>=1.26.0
+pyyaml>=6.0.1
+tldextract>=5.1.2
+python-Levenshtein>=0.25.1
+accelerate>=0.30.0
+sentencepiece>=0.2.0
+protobuf>=5.26.0
+evaluate>=0.4.2
+pytest>=8.2.0

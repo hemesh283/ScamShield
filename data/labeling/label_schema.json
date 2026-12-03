@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "description": "Canonical label taxonomy for Scam Shield training data.",
+  "labels": [
+    "scam",
+    "safe"
+  ],
+  "scam_types": {
+    "kyc_aadhaar": "Fake KYC / Aadhaar / PAN / account update requests claiming urgency.",
+    "job": "Fake job offers, work-from-home schemes, part-time earning promises.",
+    "investment": "Ponzi schemes, guaranteed-return investments, stock/crypto traps.",
+    "digital_arrest": "Impersonation of CBI / police / court issuing a 'digital arrest' threat.",
+    "lottery": "Fake prize winnings, lucky draws, government scheme rewards.",
+    "bill": "Fake electricity / gas / telecom bill or disconnection notices.",
+    "parcel": "Fake customs / courier parcel-held notices asking for a fee.",
+    "other": "Scam that does not fit any of the above categories.",
+    "none": "Not a scam — use only when label is 'safe'."
+  },
+  "tactics": {
+    "urgency": "Creates artificial time pressure: 'act now', 'last chance', 'today only'.",
+    "authority": "Impersonates a government body, bank, police, or well-known company.",
+    "fear": "Threatens arrest, account block, disconnection, legal action, or other negative outcome.",
+    "otp_request": "Explicitly or implicitly asks for an OTP, PIN, password, or CVV.",
+    "payment_request": "Asks to pay money, provide card / UPI / bank details, or transfer funds.",
+    "link_click": "Contains a URL and pressures the recipient to click it.",
+    "secrecy": "Asks the recipient to keep the conversation or offer secret from family / friends."
+  },
+  "languages": {
+    "en": "English",
+    "hi": "Hindi (Devanagari script)",
+    "hinglish": "Hindi written in Latin script, often mixed with English",
+    "tbd": "Third regional language — to be decided by the team"
+  }
+}
